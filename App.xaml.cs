@@ -19,7 +19,7 @@ namespace TripArinaLab7
                 }
                 return database;
             }
-        }
+        } 
         public App()
         {
             InitializeComponent();
