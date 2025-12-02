@@ -2,21 +2,42 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="TripArinaLab7.ListPage"
-             Title="ListPage">
+             Title="ListPage"
+             xmlns:local="clr-namespace:TripArinaLab7">
     <StackLayout Margin="20">
         <Editor Placeholder="Enter the description of the shopping list"
- Text="{Binding Description}"
- HeightRequest="100" />
+            Text="{Binding Description}"
+            HeightRequest="50" >
+            <Editor.Behaviors>
+                <local:ValidationBehaviour />
+            </Editor.Behaviors>
+        </Editor>
         <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
             <Button Text="Save"
- Clicked="OnSaveButtonClicked" />
+                Clicked="OnSaveButtonClicked" />
             <Button Grid.Column="1"
- Text="Delete"
- Clicked="OnDeleteButtonClicked"/>
+                Text="Delete"
+                Clicked="OnDeleteButtonClicked"/>
         </Grid>
+
+        <ListView x:Name="listView"
+                Margin="20">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <TextCell Detail="{Binding Description}" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+
+        <Button Text="Add/Choose Item to buy" MaximumWidthRequest="300"
+Clicked="OnChooseButtonClicked"/>
+
+        <Button Text="Delete Item" MaximumWidthRequest="300"
+ Clicked="OnDeleteItemClicked"/>
+        
     </StackLayout>
 </ContentPage>
